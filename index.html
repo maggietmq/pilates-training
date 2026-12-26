@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilates Teacher Training Journey</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (editorial headings) & Inter (clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            cream: '#F3EFE9',
+            sand: '#E8E2D8',
+            sage: {
+              DEFAULT: '#6B8E78',
+              light: '#EBF1ED',
+              dark: '#52705D',
+            },
+            terracotta: {
+              DEFAULT: '#C48B6E',
+              light: '#F7EFEA',
+              dark: '#A46F54',
+            },
+            charcoal: {
+              DEFAULT: '#2D312E',
+              muted: '#5C635E',
+              subtle: '#8A918C',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2D312E;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8D1C6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C4BDB1;
+    }
+    .nav-item.active {
+      background-color: #EBF1ED;
+      color: #52705D;
+      font-weight: 500;
+    }
+    .card-soft {
+      background: #FFFFFF;
+      border: 1px solid #EAE4DB;
+      box-shadow: 0 2px 12px rgba(45, 49, 46, 0.03);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-alabaster/95 backdrop-blur border-b border-sand px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-full bg-sage-light flex items-center justify-center text-sage-dark">
+        <i data-lucide="leaf" class="w-4 h-4"></i>
+      </div>
+      <div>
+        <h1 class="font-serif-display text-xl leading-none font-semibold text-charcoal">Studio Path</h1>
+        <p class="text-[11px] text-charcoal-subtle tracking-wide">Pilates Teacher Training</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="openSettingsModal()" class="p-2 rounded-lg text-charcoal-muted hover:bg-cream transition" title="Settings & Backup">
+        <i data-lucide="settings" class="w-5 h-5"></i>
+      </button>
+      <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-charcoal-muted hover:bg-cream transition" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div id="mobileOverlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-charcoal/25 backdrop-blur-[1px] z-40 hidden lg:hidden"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 lg:z-20 h-screen w-72 bg-white border-r border-sand flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+    <div class="p-6 border-b border-sand/70 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-sage-light border border-sage/20 flex items-center justify-center text-sage-dark">
+          <i data-lucide="leaf" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="font-serif-display text-2xl leading-none font-semibold text-charcoal">Studio Path</h1>
+          <p class="text-[11px] text-charcoal-subtle mt-1 tracking-wide uppercase">Teacher Training</p>
+        </div>
+      </div>
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-1.5 rounded-lg text-charcoal-muted hover:bg-cream">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1" id="sidebarNav">
+      <button data-tab="overview" onclick="switchTab('overview')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-charcoal-muted hover:bg-cream/80 transition text-left">
+        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i> Overview
+      </button>
+      <button data-tab="timeline" onclick="switchTab('timeline')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-charcoal-muted hover:bg-cream/80 transition text-left">
+        <i data-lucide="git-commit-horizontal" class="w-4 h-4 shrink-0"></i> Flexible Timeline
+      </button>
+      <button data-tab="training" onclick="switchTab('training')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-charcoal-muted hover:bg-cream/80 transition text-left">
+        <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i> Training Tracker
+      </button>
+      <button data-tab="hours" onclick="switchTab('hours')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-charcoal-muted hover:bg-cream/80 transition text-left">
+        <i data-lucide="clock" class="w-4 h-4 shrink-0"></i> Hours Log
+      </button>
+      <button data-tab="weekly" onclick="switchTab('weekly')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-charcoal-muted hover:bg-cream/80 transition text-left">
+        <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i> Weekly Planner
+      </button>
+      <button data-tab="checklist" onclick="switchTab('checklist')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-charcoal-muted hover:bg-cream/80 transition text-left">
+        <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i> Checklist
+      </button>
+      <button data-tab="questions" onclick="switchTab('questions')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-charcoal-muted hover:bg-cream/80 transition text-left">
+        <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i> Q&A
+      </button>
+      <button data-tab="decisions" onclick="switchTab('decisions')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-charcoal-muted hover:bg-cream/80 transition text-left">
+        <i data-lucide="compass" class="w-4 h-4 shrink-0"></i> Pacing & Decisions
+      </button>
+      <button data-tab="notes" onclick="switchTab('notes')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-charcoal-muted hover:bg-cream/80 transition text-left">
+        <i data-lucide="feather" class="w-4 h-4 shrink-0"></i> Notes & Journal
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-sand/70 space-y-3">
+      <div class="flex items-center justify-between px-2 py-1.5 rounded-lg bg-alabaster border border-sand/60">
+        <div class="flex items-center gap-2 text-xs text-charcoal-muted">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-sage"></span>
+          <span id="syncLabel">Synced</span>
+        </div>
+        <button onclick="openSettingsModal()" class="text-xs font-medium text-sage-dark hover:underline flex items-center gap-1">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i> Backup
+        </button>
+      </div>
+      <p class="text-[11px] text-charcoal-subtle px-2 leading-relaxed">
+        Progress at your own pace. Your plan bends around your life, never the other way around.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 max-w-6xl mx-auto w-full">
+    <div id="appContent" class="fade-in">
+      <!-- Dynamic view rendered by JS -->
+    </div>
+  </main>
+
+  <!-- Settings & Backup Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/35 backdrop-blur-[2px] p-4">
+    <div class="bg-white rounded-2xl border border-sand shadow-xl w-full max-w-lg overflow-hidden fade-in">
+      <div class="px-6 py-4 border-b border-sand flex items-center justify-between bg-alabaster">
+        <div class="flex items-center gap-2">
+          <i data-lucide="settings" class="w-5 h-5 text-sage-dark"></i>
+          <h3 class="font-serif-display text-2xl font-semibold">Settings & Data Backup</h3>
+        </div>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-charcoal-muted hover:bg-cream">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-6">
+        <div class="p-4 rounded-xl bg-sage-light/60 border border-sage/20 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-sage-dark">Cloud Persistence</span>
+            <span id="modalSyncStatus" class="text-xs px-2 py-0.5 rounded-full bg-white text-sage-dark border border-sage/20">Connecting...</span>
+          </div>
+          <p class="text-xs text-charcoal-muted leading-relaxed">
+            Your training data saves automatically so you can pick up seamlessly across sessions.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-sm font-semibold text-charcoal">Portable JSON Backup</h4>
+          <p class="text-xs text-charcoal-muted">Export a full snapshot of your journey, or restore from a previously saved backup file.</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="exportDataJSON()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sage text-white text-sm font-medium hover:bg-sage-dark transition">
+              <i data-lucide="download" class="w-4 h-4"></i> Export JSON
+            </button>
+            <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cream text-charcoal text-sm font-medium hover:bg-sand/70 border border-sand cursor-pointer transition">
+              <i data-lucide="upload" class="w-4 h-4"></i> Import JSON
+              <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-sand flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-charcoal">Reset Starter Template</p>
+            <p class="text-[11px] text-charcoal-subtle">Restores default structure & clears custom entries.</p>
+          </div>
+          <button onclick="confirmResetData()" class="px-3.5 py-2 rounded-xl border border-terracotta/40 text-terracotta-dark text-xs font-medium hover:bg-terracotta-light transition">
+            Reset Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No native alert/confirm) -->
+  <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-charcoal/40 backdrop-blur-[2px] p-4">
+    <div class="bg-white rounded-2xl border border-sand shadow-xl w-full max-w-sm p-6 space-y-4 fade-in">
+      <h3 id="confirmTitle" class="font-serif-display text-2xl font-semibold text-charcoal">Are you sure?</h3>
+      <p id="confirmMessage" class="text-sm text-charcoal-muted leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm text-charcoal-muted hover:bg-cream transition">Cancel</button>
+        <button id="confirmActionBtn" class="px-4 py-2 rounded-xl text-sm font-medium bg-terracotta text-white hover:bg-terracotta-dark transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Default starter state
+    function getDefaultState() {
+      return {
+        meta: {
+          journeyTitle: "NextGen Pilates Teacher Training",
+          methodIntro: "NextGen Pilates Method is a modern training rooted in classical principles, offering mat + reformer education, hands-on mentorship, and a supportive path to confident, expert teaching.",
+          modulesNoteLink: "",
+          targetTimeframe: "Flexible — Spring / Summer 2027",
+          apprenticePath: "Exploring Options",
+          pathNote: "Pacing intentionally around full-time work. Will reassess apprentice track after intensive sessions."
+        },
+        timeline: [
+          { id: 't1', phase: 'Pre-Work & Core Modules', timeframe: 'By Jan 28, 2027', status: 'In Progress', note: 'Modules 1–7 (Foundation & Mat) must be finished before Weekend 1 (Jan 29).' },
+          { id: 't2', phase: 'Intensive Training Sessions', timeframe: 'Jan 29 – Mar 7, 2027', status: 'Upcoming', note: '3 weekends across Bellevue & North Bend (Jan 29–31, Feb 5–7, Mar 5–7).' },
+          { id: 't3', phase: 'Observation & Assistant-Teaching', timeframe: 'Spring – Summer 2027', status: 'Upcoming', note: 'Watch experienced instructors and assist studio classes.' },
+          { id: 't4', phase: 'Practice-Teaching Hours', timeframe: 'Summer 2027', status: 'Upcoming', note: 'Log solo practice teaching with peers and volunteers.' },
+          { id: 't5', phase: 'Written Exam', timeframe: 'TBD (Flexible)', status: 'Paused/Flexible', note: 'Anatomy, principles, modifications, and programming.' },
+          { id: 't6', phase: 'Practice / Practical Exam', timeframe: 'TBD (Flexible)', status: 'Paused/Flexible', note: 'Lead a full, cohesive session demonstrating mastery.' },
+          { id: 't7', phase: 'Apprentice Path / Certification', timeframe: 'Late 2027', status: 'Paused/Flexible', note: 'Transition into teaching or extended apprenticeship.' }
+        ],
+        preworkModules: [
+          { id: 'm1', number: 1, title: 'Module #1 - Groundwork & Guiding Principles', description: 'Learn the history of Pilates, the evolution, and differences between classical and contemporary.', status: 'In Progress', targetDate: 'Before Jan 29', notes: '' },
+          { id: 'm2', number: 2, title: 'Module #2 - Breath and Core Control', description: 'Learn the nuances of Pilates breathing and proper core activation.', status: 'Not Started', targetDate: 'Before Jan 29', notes: '' },
+          { id: 'm3', number: 3, title: 'Module #3 - Move With Intention', description: 'Intentional movement quality, mind-body connection, and foundational principles.', status: 'Not Started', targetDate: 'Before Jan 29', notes: '' },
+          { id: 'm4', number: 4, title: 'Module #4 - Mat Supine: Length & Strength', description: 'Core control, spinal articulation, foundational strength.', status: 'Not Started', targetDate: 'Before Jan 29', notes: '' },
+          { id: 'm5', number: 5, title: 'Module #5 - Mat Seated & Side Lying: Centered & Side Strong', description: 'Postural lift, lateral strength, mobility through the spine and hips.', status: 'Not Started', targetDate: 'Before Jan 29', notes: '' },
+          { id: 'm6', number: 6, title: 'Module #6 - Mat Kneeling / Quadruped & Standing: Grounded & Dynamic', description: 'Integration, balance, alignment, and support through the limbs.', status: 'Not Started', targetDate: 'Before Jan 29', notes: '' },
+          { id: 'm7', number: 7, title: 'Module #7 - Mat Prone: Extension & Activation', description: 'Posterior chain strength, spinal extension, and shoulder stability.', status: 'Not Started', targetDate: 'Before Jan 29', notes: '' },
+          { id: 'm8', number: 8, title: 'Module #8 - Supine Length & Strength', description: 'Core control, spinal articulation, foundational strength.', status: 'Not Started', targetDate: 'Mar 2027', notes: '' },
+          { id: 'm9', number: 9, title: 'Module #9 - Seated: Centered & Side Strong', description: 'Postural lift, lateral strength, mobility through the spine and hips.', status: 'Not Started', targetDate: 'Mar 2027', notes: '' },
+          { id: 'm10', number: 10, title: 'Module #10 - Kneeling / Quadruped & Standing: Grounded & Dynamic', description: 'Integration, balance, alignment, support through the limbs.', status: 'Not Started', targetDate: 'Mar 2027', notes: '' },
+          { id: 'm11', number: 11, title: 'Module #11 - Extension & Activation', description: 'Posterior chain strength, spinal extension, and shoulder stability.', status: 'Not Started', targetDate: 'Mar 2027', notes: '' }
+        ],
+        intensives: [
+          { id: 'int1', title: 'Weekend 1 Intensive', dates: 'Jan 29–31, 2027', topics: 'Fri 4:30–8:30 PM (Bellevue) · Sat 11 AM–6 PM (Bellevue) · Sun 1–6 PM (North Bend)', instructor: 'Mary', completed: false, takeaways: '' },
+          { id: 'int2', title: 'Weekend 2 Intensive', dates: 'Feb 5–7, 2027', topics: 'Fri 4:30–8:30 PM (Bellevue) · Sat 11 AM–6 PM (Bellevue) · Sun 1–6 PM (North Bend)', instructor: 'Mary', completed: false, takeaways: '' },
+          { id: 'int3', title: 'Weekend 3 Intensive', dates: 'Mar 5–7, 2027', topics: 'Fri 4:30–8:30 PM (Bellevue) · Sat 11 AM–6 PM (Bellevue) · Sun 1–6 PM (North Bend)', instructor: 'Mary', completed: false, takeaways: '' }
+        ],
+        exams: [
+          {
+            id: 'ex1',
+            title: 'Written Exam',
+            status: 'Not Started',
+            targetDate: 'Flexible / TBD',
+            checklist: [
+              { id: 'ec1', text: 'Review all 7 pre-work module notes', done: false },
+              { id: 'ec2', text: 'Drill muscle origins/insertions for key movements', done: false },
+              { id: 'ec3', text: 'Practice contraindications & modifications scenarios', done: false }
+            ],
+            notes: ''
+          },
+          {
+            id: 'ex2',
+            title: 'Practice / Practical Exam',
+            status: 'Not Started',
+            targetDate: 'Flexible / TBD',
+            checklist: [
+              { id: 'ec4', text: 'Draft and memorize 55-minute balanced class plan', done: false },
+              { id: 'ec5', text: 'Run mock practical with a fellow trainee or friend', done: false },
+              { id: 'ec6', text: 'Confirm spring changes & prop transitions feel smooth', done: false }
+            ],
+            notes: ''
+          }
+        ],
+        hours: {
+          observationTarget: 30,
+          assistantTarget: 45,
+          practiceTarget: 150,
+          selfPracticeTarget: 125,
+          observationLogs: [
+            { id: 'ol1', date: '2026-12-20', focus: 'Observation', detail: 'Morning Reformer Flow — Mary', hours: 1.0, notes: 'Noticed calm pacing and clear setup cues before springs.' }
+          ],
+          assistantLogs: [],
+          practiceLogs: [],
+          selfPracticeLogs: []
+        },
+        weeklyPlans: {
+          // keyed by Monday ISO date string YYYY-MM-DD
+        },
+        checklist: [
+          { id: 'c1', text: 'Set up quiet study corner and binder for pre-work manuals', category: 'Pre-Work', done: true },
+          { id: 'c2', text: 'Finish Modules 1–7 (Foundation & Mat) before Weekend 1 (Jan 29, 2027)', category: 'Pre-Work', done: false },
+          { id: 'c3', text: 'Confirm intensive weekend dates on work calendar', category: 'Intensives', done: false },
+          { id: 'c4', text: 'Ask studio about best classes to observe on evenings/weekends', category: 'Admin/Studio', done: false },
+          { id: 'c5', text: 'Outline potential apprentice path timeline with Mary', category: 'Apprentice Path', done: false },
+          { id: 'c6', text: 'Gather exam study guide and format details', category: 'Exams', done: false }
+        ],
+        questions: [
+          { id: 'q1', recipient: 'Mary', status: 'Open', priority: 'High', question: 'What is the ideal order for starting observation hours vs. finishing all 7 pre-work modules?', answer: '' },
+          { id: 'q2', recipient: 'Studio', status: 'Open', priority: 'Medium', question: 'Can I book open studio space during off-peak hours for practice teaching?', answer: '' },
+          { id: 'q3', recipient: 'Both', status: 'Open', priority: 'Low', question: 'How flexible is the apprentice path if my full-time job has a busy Q2?', answer: '' }
+        ],
+        qaSessions: [
+          { id: 'qa1', date: 'Wed, Feb 3, 2027 · 7–8 PM (Zoom)', notes: 'Live Q&A Session #1', completed: false },
+          { id: 'qa2', date: 'Wed, Feb 10, 2027 · 7–8 PM (Zoom)', notes: 'Live Q&A Session #2', completed: false },
+          { id: 'qa3', date: 'Wed, Feb 17, 2027 · 7–8 PM (Zoom)', notes: 'Live Q&A Session #3', completed: false },
+          { id: 'qa4', date: 'Wed, Feb 24, 2027 · 7–8 PM (Zoom)', notes: 'Live Q&A Session #4', completed: false },
+          { id: 'qa5', date: 'Wed, Mar 3, 2027 · 7–8 PM (Zoom)', notes: 'Live Q&A Session #5', completed: false },
+          { id: 'qa6', date: 'Wed, Mar 10, 2027 · 7–8 PM (Zoom)', notes: 'Live Q&A Session #6', completed: false }
+        ],
+        decisions: [
+          { id: 'd1', title: 'Pacing Pre-Work Alongside Full-Time Work', category: 'Work Balance', status: 'Considering', date: '2026-12-23', details: 'Aiming for ~3–4 hours/week across 2 light weeknights and Sunday morning. Gives buffer during heavy work sprints without stalling.' },
+          { id: 'd2', title: 'Apprentice Track vs. Standard Completion', category: 'Apprentice Path', status: 'Revisit Later', date: '2026-12-23', details: 'Will decide after Intensive Weekend 1 once I feel how quickly practice-teaching hours accumulate.' }
+        ],
+        notes: [
+          { id: 'n1', title: 'Cueing Principles Reminder', tag: 'Cueing', date: '2026-12-22', content: 'Lead with breath and placement before movement. Keep verbal cues concise—let the body feel the transition.' },
+          { id: 'n2', title: 'Anatomy Focus Areas', tag: 'Anatomy', date: '2026-12-20', content: 'Spend extra time reviewing psoas, transverse abdominis, and scapular stabilizers.' }
+        ]
+      };
+    }
+
+    // App state
+    let state = getDefaultState();
+    let currentTab = 'overview';
+    window.trainingSubTab = 'prework';
+    window.hoursSubTab = 'observation';
+    window.checklistFilter = 'All';
+    window.questionFilter = 'All';
+    window.notesTagFilter = 'All';
+    window.notesSearch = '';
+    window.activeWeekOffset = 0;
+
+    // Firebase state
+    let db = null;
+    let auth = null;
+    let userId = null;
+    let docRef = null;
+    let saveTimer = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'pilates-journey-default';
+
+    // Initialize Firebase
+    async function initFirebase() {
+      const syncDot = document.getElementById('syncDot');
+      const syncLabel = document.getElementById('syncLabel');
+      const modalStatus = document.getElementById('modalSyncStatus');
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          throw new Error('Local session mode');
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (!auth.currentUser) throw new Error('No user');
+        userId = auth.currentUser.uid;
+        docRef = doc(db, 'artifacts', appId, 'users', userId, 'pilatesJourney', 'mainState');
+
+        const snap = await getDoc(docRef);
+        if (snap.exists() && snap.data().payload) {
+          state = JSON.parse(snap.data().payload);
+        } else {
+          await setDoc(docRef, { payload: JSON.stringify(state), updatedAt: new Date().toISOString() });
+        }
+
+        syncDot.className = 'w-2 h-2 rounded-full bg-sage';
+        syncLabel.textContent = 'Cloud synced';
+        modalStatus.textContent = 'Connected & Synced';
+        render();
+      } catch (err) {
+        syncDot.className = 'w-2 h-2 rounded-full bg-terracotta';
+        syncLabel.textContent = 'Session mode';
+        modalStatus.textContent = 'Local Session (Use JSON Backup)';
+        render();
+      }
+    }
+
+    function saveState() {
+      const syncLabel = document.getElementById('syncLabel');
+      if (docRef && userId) {
+        syncLabel.textContent = 'Saving...';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(async () => {
+          try {
+            await setDoc(docRef, { payload: JSON.stringify(state), updatedAt: new Date().toISOString() });
+            syncLabel.textContent = 'Cloud synced';
+          } catch (e) {
+            syncLabel.textContent = 'Save failed';
+          }
+        }, 450);
+      }
+    }
+
+    // Toast & Confirm Modal
+    window.showToast = function(msg) {
+      const c = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'bg-charcoal text-white text-xs px-4 py-2.5 rounded-xl shadow-lg fade-in flex items-center gap-2';
+      el.innerHTML = `<i data-lucide="check-circle" class="w-3.5 h-3.5 text-sage-light"></i><span>${msg}</span>`;
+      c.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => el.remove(), 2600);
+    };
+
+    let pendingConfirm = null;
+    window.openConfirm = function(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      pendingConfirm = onConfirm;
+      const m = document.getElementById('confirmModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+    window.closeConfirmModal = function() {
+      const m = document.getElementById('confirmModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      pendingConfirm = null;
+    };
+    document.getElementById('confirmActionBtn').addEventListener('click', () => {
+      if (pendingConfirm) pendingConfirm();
+      closeConfirmModal();
+    });
+
+    // Settings modal & JSON export/import
+    window.openSettingsModal = function() {
+      const m = document.getElementById('settingsModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+    window.closeSettingsModal = function() {
+      const m = document.getElementById('settingsModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+    window.exportDataJSON = function() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `pilates-training-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported as JSON');
+    };
+    window.importDataJSON = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.preworkModules && parsed.hours) {
+            state = parsed;
+            saveState();
+            render();
+            closeSettingsModal();
+            showToast('Backup restored successfully');
+          } else {
+            showToast('Invalid backup file format');
+          }
+        } catch {
+          showToast('Could not read JSON file');
+        }
+      };
+      reader.readAsText(file);
+    };
+    window.confirmResetData = function() {
+      openConfirm('Reset Training Data?', 'This will restore the starter template and replace your current entries. Export a JSON backup first if you want to keep your notes.', () => {
+        state = getDefaultState();
+        saveState();
+        render();
+        closeSettingsModal();
+        showToast('Starter template restored');
+      });
+    };
+
+    // Navigation
+    window.toggleMobileMenu = function() {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('mobileOverlay');
+      sb.classList.toggle('-translate-x-full');
+      ov.classList.toggle('hidden');
+    };
+    window.switchTab = function(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('mobileOverlay');
+      if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        sb.classList.add('-translate-x-full');
+        ov.classList.add('hidden');
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Helpers
+    function uid(prefix = 'id') {
+      return prefix + '_' + Math.random().toString(36).slice(2, 9);
+    }
+    function esc(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function sumHours(logs) {
+      return Math.round(logs.reduce((acc, l) => acc + (parseFloat(l.hours) || 0), 0) * 10) / 10;
+    }
+    function getMonday(offsetWeeks = 0) {
+      const now = new Date();
+      const day = now.getDay();
+      const diff = (day === 0 ? -6 : 1) - day;
+      const mon = new Date(now);
+      mon.setDate(now.getDate() + diff + offsetWeeks * 7);
+      mon.setHours(0, 0, 0, 0);
+      return mon;
+    }
+    function formatDateISO(d) {
+      return d.toISOString().slice(0, 10);
+    }
+    function getStatusBadge(status) {
+      const map = {
+        'Completed': 'bg-sage-light text-sage-dark border-sage/20',
+        'Complete': 'bg-sage-light text-sage-dark border-sage/20',
+        'Answered': 'bg-sage-light text-sage-dark border-sage/20',
+        'Decided': 'bg-sage-light text-sage-dark border-sage/20',
+        'In Progress': 'bg-terracotta-light text-terracotta-dark border-terracotta/25',
+        'Asked': 'bg-terracotta-light text-terracotta-dark border-terracotta/25',
+        'Considering': 'bg-terracotta-light text-terracotta-dark border-terracotta/25',
+        'Upcoming': 'bg-cream text-charcoal-muted border-sand',
+        'Not Started': 'bg-cream text-charcoal-muted border-sand',
+        'Open': 'bg-cream text-charcoal-muted border-sand',
+        'Paused/Flexible': 'bg-alabaster text-charcoal-subtle border-sand border-dashed',
+        'Revisit Later': 'bg-alabaster text-charcoal-subtle border-sand border-dashed'
+      };
+      return map[status] || 'bg-cream text-charcoal-muted border-sand';
+    }
+
+    // Main Render Dispatcher
+    function render() {
+      const el = document.getElementById('appContent');
+      if (currentTab === 'overview') el.innerHTML = renderOverview();
+      else if (currentTab === 'timeline') el.innerHTML = renderTimeline();
+      else if (currentTab === 'training') el.innerHTML = renderTraining();
+      else if (currentTab === 'hours') el.innerHTML = renderHours();
+      else if (currentTab === 'weekly') el.innerHTML = renderWeekly();
+      else if (currentTab === 'checklist') el.innerHTML = renderChecklist();
+      else if (currentTab === 'questions') el.innerHTML = renderQuestions();
+      else if (currentTab === 'decisions') el.innerHTML = renderDecisions();
+      else if (currentTab === 'notes') el.innerHTML = renderNotes();
+      lucide.createIcons();
+    }
+    window.render = render;
+    // 1. OVERVIEW DASHBOARD
+    function renderOverview() {
+      const preDone = state.preworkModules.filter(m => m.status === 'Complete').length;
+      const totalModules = state.preworkModules.length || 1;
+      const intDone = state.intensives.filter(i => i.completed).length;
+      const obsHours = sumHours(state.hours.observationLogs || []);
+      const obsTarget = state.hours.observationTarget || 30;
+      const obsPct = Math.min(100, Math.round((obsHours / obsTarget) * 100));
+      const assistHours = sumHours(state.hours.assistantLogs || []);
+      const assistTarget = state.hours.assistantTarget || 45;
+      const assistPct = Math.min(100, Math.round((assistHours / assistTarget) * 100));
+      const pracHours = sumHours(state.hours.practiceLogs || []);
+      const pracTarget = state.hours.practiceTarget || 150;
+      const pracPct = Math.min(100, Math.round((pracHours / pracTarget) * 100));
+      const selfHours = sumHours(state.hours.selfPracticeLogs || []);
+      const selfTarget = state.hours.selfPracticeTarget || 125;
+      const selfPct = Math.min(100, Math.round((selfHours / selfTarget) * 100));
+      const examsDone = state.exams.filter(e => e.status === 'Completed' || e.status === 'Complete').length;
+      const openQuestions = state.questions.filter(q => q.status !== 'Answered').slice(0, 3);
+      const openChecks = state.checklist.filter(c => !c.done).slice(0, 4);
+
+      return `
+        <div class="space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Mindful Studio Dashboard</p>
+              <h2 class="font-serif-display text-4xl sm:text-5xl font-medium text-charcoal leading-tight">${esc(state.meta.journeyTitle)}</h2>
+            </div>
+            <button onclick="switchTab('weekly')" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sage text-white text-sm font-medium hover:bg-sage-dark transition shadow-sm">
+              <i data-lucide="calendar-days" class="w-4 h-4"></i> Plan This Week
+            </button>
+          </div>
+
+          <!-- Flexibility & Path Banner -->
+          <div class="rounded-2xl bg-gradient-to-br from-sage-light/80 via-white to-terracotta-light/60 border border-sand p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-white border border-sand flex items-center justify-center text-sage-dark">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-serif-display text-2xl font-medium text-charcoal leading-none">Flexibility & Apprentice Path</h3>
+                  <p class="text-xs text-charcoal-muted mt-1">Adjust freely as your schedule evolves — nothing breaks.</p>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal-subtle mb-1">Target Completion Timeframe</label>
+                <input type="text" value="${esc(state.meta.targetTimeframe)}" onchange="updateMeta('targetTimeframe', this.value)"
+                  class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-sand text-sm text-charcoal focus:outline-none focus:border-sage" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-charcoal-subtle mb-1">Apprentice Path Status</label>
+                <select onchange="updateMeta('apprenticePath', this.value)"
+                  class="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-sand text-sm text-charcoal focus:outline-none focus:border-sage">
+                  ${['Exploring Options', 'Standard Track', 'Extended / Flexible', 'Apprentice Track', 'Paused for Now'].map(opt =>
+                    `<option value="${opt}" ${state.meta.apprenticePath === opt ? 'selected' : ''}>${opt}</option>`
+                  ).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="mt-3">
+              <input type="text" value="${esc(state.meta.pathNote)}" onchange="updateMeta('pathNote', this.value)" placeholder="Add a short note about your pacing intention..."
+                class="w-full px-3.5 py-2 rounded-xl bg-white/70 border border-sand/80 text-xs text-charcoal-muted focus:outline-none focus:border-sage" />
+            </div>
+          </div>
+
+          <!-- Progress Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div onclick="switchTab('training'); window.trainingSubTab='prework';" class="card-soft rounded-2xl p-5 cursor-pointer hover:border-sage/50 transition group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-charcoal-muted">NextGen Modules</span>
+                <i data-lucide="book-open" class="w-4 h-4 text-sage-dark group-hover:scale-110 transition"></i>
+              </div>
+              <div class="font-serif-display text-4xl font-semibold text-charcoal">${preDone} <span class="text-xl text-charcoal-subtle">/ ${state.preworkModules.length}</span></div>
+              <div class="w-full h-1.5 bg-cream rounded-full mt-3 overflow-hidden">
+                <div class="h-full bg-sage rounded-full transition-all" style="width:${Math.round((preDone/totalModules)*100)}%"></div>
+              </div>
+              <p class="text-[11px] text-charcoal-subtle mt-2">${intDone}/${state.intensives.length} intensive sessions done</p>
+            </div>
+
+            <div onclick="switchTab('hours'); window.hoursSubTab='observation';" class="card-soft rounded-2xl p-5 cursor-pointer hover:border-sage/50 transition group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-charcoal-muted">Observation</span>
+                <i data-lucide="eye" class="w-4 h-4 text-sage-dark group-hover:scale-110 transition"></i>
+              </div>
+              <div class="font-serif-display text-4xl font-semibold text-charcoal">${obsHours} <span class="text-xl text-charcoal-subtle">/ ${obsTarget}h</span></div>
+              <div class="w-full h-1.5 bg-cream rounded-full mt-3 overflow-hidden">
+                <div class="h-full bg-sage rounded-full transition-all" style="width:${obsPct}%"></div>
+              </div>
+              <p class="text-[11px] text-charcoal-subtle mt-2">${obsPct}% of target logged</p>
+            </div>
+
+            <div onclick="switchTab('hours'); window.hoursSubTab='assistant';" class="card-soft rounded-2xl p-5 cursor-pointer hover:border-terracotta/50 transition group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-charcoal-muted">Assistant Teaching</span>
+                <i data-lucide="hand-helping" class="w-4 h-4 text-terracotta-dark group-hover:scale-110 transition"></i>
+              </div>
+              <div class="font-serif-display text-4xl font-semibold text-charcoal">${assistHours} <span class="text-xl text-charcoal-subtle">/ ${assistTarget}h</span></div>
+              <div class="w-full h-1.5 bg-cream rounded-full mt-3 overflow-hidden">
+                <div class="h-full bg-terracotta rounded-full transition-all" style="width:${assistPct}%"></div>
+              </div>
+              <p class="text-[11px] text-charcoal-subtle mt-2">${assistPct}% of target logged</p>
+            </div>
+
+            <div onclick="switchTab('hours'); window.hoursSubTab='practice';" class="card-soft rounded-2xl p-5 cursor-pointer hover:border-terracotta/50 transition group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-charcoal-muted">Practice Teaching</span>
+                <i data-lucide="users" class="w-4 h-4 text-terracotta-dark group-hover:scale-110 transition"></i>
+              </div>
+              <div class="font-serif-display text-4xl font-semibold text-charcoal">${pracHours} <span class="text-xl text-charcoal-subtle">/ ${pracTarget}h</span></div>
+              <div class="w-full h-1.5 bg-cream rounded-full mt-3 overflow-hidden">
+                <div class="h-full bg-terracotta rounded-full transition-all" style="width:${pracPct}%"></div>
+              </div>
+              <p class="text-[11px] text-charcoal-subtle mt-2">${pracPct}% of target logged</p>
+            </div>
+
+            <div onclick="switchTab('hours'); window.hoursSubTab='selfPractice';" class="card-soft rounded-2xl p-5 cursor-pointer hover:border-sage/50 transition group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-charcoal-muted">Self-Practice</span>
+                <i data-lucide="heart" class="w-4 h-4 text-sage-dark group-hover:scale-110 transition"></i>
+              </div>
+              <div class="font-serif-display text-4xl font-semibold text-charcoal">${selfHours} <span class="text-xl text-charcoal-subtle">/ ${selfTarget}h</span></div>
+              <div class="w-full h-1.5 bg-cream rounded-full mt-3 overflow-hidden">
+                <div class="h-full bg-sage rounded-full transition-all" style="width:${selfPct}%"></div>
+              </div>
+              <p class="text-[11px] text-charcoal-subtle mt-2">${selfPct}% of target logged</p>
+            </div>
+
+            <div onclick="switchTab('training'); window.trainingSubTab='exams';" class="card-soft rounded-2xl p-5 cursor-pointer hover:border-sage/50 transition group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-charcoal-muted">Exam Milestones</span>
+                <i data-lucide="award" class="w-4 h-4 text-terracotta-dark group-hover:scale-110 transition"></i>
+              </div>
+              <div class="font-serif-display text-4xl font-semibold text-charcoal">${examsDone} <span class="text-xl text-charcoal-subtle">/ ${state.exams.length}</span></div>
+              <div class="w-full h-1.5 bg-cream rounded-full mt-3 overflow-hidden">
+                <div class="h-full bg-terracotta rounded-full transition-all" style="width:${state.exams.length ? Math.round((examsDone/state.exams.length)*100) : 0}%"></div>
+              </div>
+              <p class="text-[11px] text-charcoal-subtle mt-2">Written & practical prep</p>
+            </div>
+          </div>
+
+          <!-- Two Column Previews -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card-soft rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif-display text-2xl font-medium">Next Priorities</h3>
+                <button onclick="switchTab('checklist')" class="text-xs text-sage-dark hover:underline">View checklist</button>
+              </div>
+              <div class="space-y-2.5">
+                ${openChecks.length ? openChecks.map(item => `
+                  <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-alabaster cursor-pointer transition">
+                    <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="mt-0.5 rounded border-sand text-sage focus:ring-sage" />
+                    <div class="flex-1 min-w-0">
+                      <p class="text-sm text-charcoal">${esc(item.text)}</p>
+                      <span class="text-[11px] text-charcoal-subtle">${esc(item.category)}</span>
+                    </div>
+                  </label>
+                `).join('') : `<p class="text-sm text-charcoal-subtle py-4 text-center">All caught up! Add tasks anytime in your checklist.</p>`}
+              </div>
+            </div>
+
+            <div class="card-soft rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif-display text-2xl font-medium">Open Questions for Mary & Studio</h3>
+                <button onclick="switchTab('questions')" class="text-xs text-sage-dark hover:underline">View all</button>
+              </div>
+              <div class="space-y-3">
+                ${openQuestions.length ? openQuestions.map(q => `
+                  <div class="p-3 rounded-xl bg-alabaster border border-sand/60">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white border border-sand text-charcoal-muted">${esc(q.recipient)}</span>
+                      <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border ${getStatusBadge(q.status)}">${esc(q.status)}</span>
+                    </div>
+                    <p class="text-sm text-charcoal">${esc(q.question)}</p>
+                  </div>
+                `).join('') : `<p class="text-sm text-charcoal-subtle py-4 text-center">No open questions right now.</p>`}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.updateMeta = function(field, val) {
+      state.meta[field] = val;
+      saveState();
+      showToast('Journey plan updated');
+    };
+
+    // 2. FLEXIBLE TIMELINE
+    function renderTimeline() {
+      return `
+        <div class="space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Macro View</p>
+            <h2 class="font-serif-display text-4xl font-medium text-charcoal">Flexible Timeline</h2>
+            <p class="text-sm text-charcoal-muted mt-1">Edit timeframes, statuses, and phase notes directly inline as your journey unfolds.</p>
+          </div>
+
+          <div class="relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-3 before:bottom-3 before:w-[2px] before:bg-sand">
+            ${state.timeline.map((t, idx) => `
+              <div class="relative card-soft rounded-2xl p-5">
+                <span class="absolute -left-[25px] sm:-left-[29px] top-6 w-4 h-4 rounded-full border-2 border-white shadow-sm ${
+                  t.status === 'Completed' ? 'bg-sage' : t.status === 'In Progress' ? 'bg-terracotta' : 'bg-sand'
+                }"></span>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                  <div class="md:col-span-5">
+                    <span class="text-[11px] uppercase tracking-wider text-charcoal-subtle">Phase ${idx + 1}</span>
+                    <input type="text" value="${esc(t.phase)}" onchange="updateTimeline('${t.id}', 'phase', this.value)"
+                      class="w-full font-serif-display text-2xl font-medium text-charcoal bg-transparent border-b border-transparent focus:border-sand focus:outline-none py-0.5" />
+                  </div>
+                  <div class="md:col-span-4">
+                    <label class="block text-[10px] uppercase tracking-wider text-charcoal-subtle mb-1">Target Timeframe</label>
+                    <input type="text" value="${esc(t.timeframe)}" onchange="updateTimeline('${t.id}', 'timeframe', this.value)"
+                      class="w-full px-3 py-1.5 rounded-lg bg-alabaster border border-sand text-sm text-charcoal focus:outline-none focus:border-sage" />
+                  </div>
+                  <div class="md:col-span-3">
+                    <label class="block text-[10px] uppercase tracking-wider text-charcoal-subtle mb-1">Status</label>
+                    <select onchange="updateTimeline('${t.id}', 'status', this.value)"
+                      class="w-full px-3 py-1.5 rounded-lg border text-xs font-medium ${getStatusBadge(t.status)} focus:outline-none">
+                      ${['Upcoming', 'In Progress', 'Completed', 'Paused/Flexible'].map(s => `<option value="${s}" ${t.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <input type="text" value="${esc(t.note)}" onchange="updateTimeline('${t.id}', 'note', this.value)" placeholder="Phase reflection or pacing note..."
+                    class="w-full px-3 py-2 rounded-lg bg-alabaster/70 border border-sand/60 text-xs text-charcoal-muted focus:outline-none focus:border-sage" />
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    window.updateTimeline = function(id, field, val) {
+      const item = state.timeline.find(t => t.id === id);
+      if (item) { item[field] = val; saveState(); render(); }
+    };
+
+    // 3. TRAINING TRACKER
+    function renderTraining() {
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Curriculum</p>
+              <h2 class="font-serif-display text-4xl font-medium text-charcoal">Training Tracker</h2>
+            </div>
+            <div class="inline-flex bg-cream p-1 rounded-xl border border-sand self-start">
+              ${[['prework', `Modules (${state.preworkModules.length})`], ['intensives', 'Intensives'], ['exams', 'Exams']].map(([id, label]) => `
+                <button onclick="window.trainingSubTab='${id}'; render();" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${window.trainingSubTab === id ? 'bg-white text-charcoal shadow-sm' : 'text-charcoal-muted hover:text-charcoal'}">${label}</button>
+              `).join('')}
+            </div>
+          </div>
+          ${window.trainingSubTab === 'prework' ? renderPreWork() : window.trainingSubTab === 'intensives' ? renderIntensives() : renderExams()}
+        </div>
+      `;
+    }
+
+    function renderPreWork() {
+      return `
+        <div class="space-y-4">
+          <div class="card-soft rounded-2xl p-5 bg-gradient-to-br from-sage-light/60 via-white to-alabaster border border-sage/20 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-sage-dark font-medium">Introduction to NextGen Pilates Method</p>
+                <p class="text-sm text-charcoal-muted mt-1 leading-relaxed">
+                  ${esc(state.meta.methodIntro || 'NextGen Pilates Method is a modern training rooted in classical principles, offering mat + reformer education, hands-on mentorship, and a supportive path to confident, expert teaching.')}
+                </p>
+              </div>
+              <button onclick="addModule()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Module
+              </button>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-sage/15">
+              <i data-lucide="link" class="w-3.5 h-3.5 text-sage-dark shrink-0"></i>
+              <input type="url" value="${esc(state.meta.modulesNoteLink || '')}" onchange="updateMetaLink(this.value)" placeholder="Shared note / meeting link for all modules (Google Doc, Notion, Zoom, Kajabi...)"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white/90 border border-sand text-xs text-charcoal focus:outline-none focus:border-sage" />
+              ${state.meta.modulesNoteLink ? `<a href="${esc(state.meta.modulesNoteLink)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sage text-white text-xs font-medium hover:bg-sage-dark transition" title="Open link"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open</a>` : ''}
+            </div>
+          </div>
+          ${state.preworkModules.map(m => `
+            <div class="card-soft rounded-2xl p-5 space-y-3">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-start gap-3 flex-1">
+                  <div class="w-8 h-8 rounded-full ${m.status === 'Complete' ? 'bg-sage text-white' : 'bg-cream text-charcoal-muted'} flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5">${m.number}</div>
+                  <div class="flex-1 min-w-0">
+                    <input type="text" value="${esc(m.title)}" onchange="updateModule('${m.id}', 'title', this.value)"
+                      class="w-full font-serif-display text-2xl font-medium text-charcoal bg-transparent border-b border-transparent focus:border-sand focus:outline-none" />
+                    <input type="text" value="${esc(m.description)}" onchange="updateModule('${m.id}', 'description', this.value)"
+                      class="w-full text-xs text-charcoal-muted bg-transparent focus:outline-none mt-0.5" />
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <input type="text" value="${esc(m.targetDate)}" onchange="updateModule('${m.id}', 'targetDate', this.value)" placeholder="Target"
+                    class="w-28 px-2.5 py-1.5 rounded-lg bg-alabaster border border-sand text-xs text-charcoal focus:outline-none" />
+                  <select onchange="updateModule('${m.id}', 'status', this.value)"
+                    class="px-3 py-1.5 rounded-lg border text-xs font-medium ${getStatusBadge(m.status)} focus:outline-none">
+                    ${['Not Started', 'In Progress', 'Complete'].map(s => `<option value="${s}" ${m.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <textarea rows="2" onchange="updateModule('${m.id}', 'notes', this.value)" placeholder="Key takeaways, questions, or pages to revisit..."
+                class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand/70 text-xs text-charcoal focus:outline-none focus:border-sage resize-y">${esc(m.notes)}</textarea>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    window.updateMetaLink = function(val) {
+      state.meta.modulesNoteLink = val.trim();
+      saveState();
+      render();
+      showToast('Shared link updated');
+    };
+    window.updateModule = function(id, field, val) {
+      const m = state.preworkModules.find(x => x.id === id);
+      if (m) { m[field] = val; saveState(); if (field === 'status') render(); }
+    };
+    window.addModule = function() {
+      const nextNum = state.preworkModules.length + 1;
+      state.preworkModules.push({
+        id: uid('m'),
+        number: nextNum,
+        title: `Module #${nextNum} - New Module`,
+        description: 'Add focus areas or key concepts...',
+        status: 'Not Started',
+        targetDate: 'TBD',
+        noteLink: '',
+        notes: ''
+      });
+      saveState();
+      render();
+      showToast(`Added Module #${nextNum}`);
+    };
+    function renderIntensives() {
+      return `
+        <div class="space-y-4">
+          <div class="flex justify-end">
+            <button onclick="addIntensive()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Intensive Session
+            </button>
+          </div>
+          ${state.intensives.map(i => `
+            <div class="card-soft rounded-2xl p-5 space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <label class="flex items-start gap-3 flex-1 cursor-pointer">
+                  <input type="checkbox" ${i.completed ? 'checked' : ''} onchange="updateIntensive('${i.id}', 'completed', this.checked)" class="mt-1.5 rounded border-sand text-sage focus:ring-sage" />
+                  <div class="flex-1 min-w-0">
+                    <input type="text" value="${esc(i.title)}" onchange="updateIntensive('${i.id}', 'title', this.value)"
+                      class="w-full font-serif-display text-2xl font-medium ${i.completed ? 'line-through text-charcoal-subtle' : 'text-charcoal'} bg-transparent focus:outline-none" />
+                  </div>
+                </label>
+                <button onclick="deleteIntensive('${i.id}')" class="p-1.5 text-charcoal-subtle hover:text-terracotta-dark transition" title="Remove">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" value="${esc(i.dates)}" onchange="updateIntensive('${i.id}', 'dates', this.value)" placeholder="Dates"
+                  class="px-3 py-1.5 rounded-lg bg-alabaster border border-sand text-xs focus:outline-none" />
+                <input type="text" value="${esc(i.instructor)}" onchange="updateIntensive('${i.id}', 'instructor', this.value)" placeholder="Instructor"
+                  class="px-3 py-1.5 rounded-lg bg-alabaster border border-sand text-xs focus:outline-none" />
+                <input type="text" value="${esc(i.topics)}" onchange="updateIntensive('${i.id}', 'topics', this.value)" placeholder="Topics covered"
+                  class="px-3 py-1.5 rounded-lg bg-alabaster border border-sand text-xs focus:outline-none" />
+              </div>
+              <textarea rows="2" onchange="updateIntensive('${i.id}', 'takeaways', this.value)" placeholder="Session reflections & cueing takeaways..."
+                class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand/70 text-xs focus:outline-none focus:border-sage">${esc(i.takeaways)}</textarea>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    window.addIntensive = function() {
+      state.intensives.push({ id: uid('int'), title: 'New Intensive Session', dates: 'TBD', topics: '', instructor: 'Mary', completed: false, takeaways: '' });
+      saveState(); render();
+    };
+    window.updateIntensive = function(id, field, val) {
+      const i = state.intensives.find(x => x.id === id);
+      if (i) { i[field] = val; saveState(); if (field === 'completed') render(); }
+    };
+    window.deleteIntensive = function(id) {
+      state.intensives = state.intensives.filter(x => x.id !== id);
+      saveState(); render();
+    };
+
+    function renderExams() {
+      return `
+        <div class="space-y-4">
+          <div class="flex justify-end">
+            <button onclick="addExamMilestone()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Milestone
+            </button>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            ${state.exams.map(ex => `
+              <div class="card-soft rounded-2xl p-6 space-y-4">
+                <div class="flex items-start justify-between gap-2">
+                  <input type="text" value="${esc(ex.title)}" onchange="updateExam('${ex.id}', 'title', this.value)"
+                    class="font-serif-display text-2xl font-medium text-charcoal bg-transparent focus:outline-none flex-1" />
+                  <select onchange="updateExam('${ex.id}', 'status', this.value)"
+                    class="px-2.5 py-1 rounded-lg border text-xs font-medium ${getStatusBadge(ex.status)}">
+                    ${['Not Started', 'In Progress', 'Completed'].map(s => `<option value="${s}" ${ex.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider text-charcoal-subtle mb-1">Target Date</label>
+                  <input type="text" value="${esc(ex.targetDate)}" onchange="updateExam('${ex.id}', 'targetDate', this.value)"
+                    class="w-full px-3 py-1.5 rounded-lg bg-alabaster border border-sand text-xs focus:outline-none" />
+                </div>
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-medium text-charcoal">Prep Checklist</span>
+                    <button onclick="addExamCheck('${ex.id}')" class="text-[11px] text-sage-dark hover:underline">+ Add item</button>
+                  </div>
+                  ${ex.checklist.map(c => `
+                    <div class="flex items-center gap-2">
+                      <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleExamCheck('${ex.id}', '${c.id}')" class="rounded border-sand text-sage" />
+                      <input type="text" value="${esc(c.text)}" onchange="updateExamCheckText('${ex.id}', '${c.id}', this.value)"
+                        class="flex-1 text-xs bg-transparent ${c.done ? 'line-through text-charcoal-subtle' : 'text-charcoal'} focus:outline-none" />
+                    </div>
+                  `).join('')}
+                </div>
+                <textarea rows="2" onchange="updateExam('${ex.id}', 'notes', this.value)" placeholder="Feedback & reflection notes..."
+                  class="w-full px-3 py-2 rounded-xl bg-alabaster border border-sand/70 text-xs focus:outline-none focus:border-sage">${esc(ex.notes)}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    window.addExamMilestone = function() {
+      state.exams.push({ id: uid('ex'), title: 'Custom Exam Milestone', status: 'Not Started', targetDate: 'TBD', checklist: [], notes: '' });
+      saveState(); render();
+    };
+    window.updateExam = function(id, field, val) {
+      const ex = state.exams.find(x => x.id === id);
+      if (ex) { ex[field] = val; saveState(); if (field === 'status') render(); }
+    };
+    window.addExamCheck = function(exId) {
+      const ex = state.exams.find(x => x.id === exId);
+      if (ex) { ex.checklist.push({ id: uid('ec'), text: 'New prep step', done: false }); saveState(); render(); }
+    };
+    window.toggleExamCheck = function(exId, cId) {
+      const ex = state.exams.find(x => x.id === exId);
+      const c = ex?.checklist.find(x => x.id === cId);
+      if (c) { c.done = !c.done; saveState(); render(); }
+    };
+    window.updateExamCheckText = function(exId, cId, val) {
+      const ex = state.exams.find(x => x.id === exId);
+      const c = ex?.checklist.find(x => x.id === cId);
+      if (c) { c.text = val; saveState(); }
+    };
+
+    // 4. HOURS LOG
+    function renderHours() {
+      if (!state.hours.assistantLogs) state.hours.assistantLogs = [];
+      if (!state.hours.assistantTarget) state.hours.assistantTarget = 45;
+      if (!state.hours.selfPracticeLogs) state.hours.selfPracticeLogs = [];
+      if (!state.hours.selfPracticeTarget) state.hours.selfPracticeTarget = 125;
+
+      const isObs = window.hoursSubTab === 'observation';
+      const isAssist = window.hoursSubTab === 'assistant';
+      const isPrac = window.hoursSubTab === 'practice';
+      const isSelf = window.hoursSubTab === 'selfPractice';
+
+      const logs = isObs ? (state.hours.observationLogs || [])
+        : isAssist ? state.hours.assistantLogs
+        : isPrac ? (state.hours.practiceLogs || [])
+        : state.hours.selfPracticeLogs;
+      const target = isObs ? (state.hours.observationTarget || 30)
+        : isAssist ? state.hours.assistantTarget
+        : isPrac ? (state.hours.practiceTarget || 150)
+        : state.hours.selfPracticeTarget;
+      const total = sumHours(logs);
+      const pct = Math.min(100, Math.round((total / (target || 1)) * 100));
+
+      // Per-apparatus targets and live subtotals for the active tab
+      const matTarget = isObs ? 10 : isAssist ? 5 : isPrac ? 25 : 35;
+      const refTarget = isObs ? 20 : isAssist ? 40 : isPrac ? 125 : 90;
+      const matTotal = sumHours(logs.filter(l => (l.apparatus || '').toLowerCase() === 'mat'));
+      const refTotal = sumHours(logs.filter(l => (l.apparatus || '').toLowerCase() === 'reformer'));
+      const matPct = Math.min(100, Math.round((matTotal / (matTarget || 1)) * 100));
+      const refPct = Math.min(100, Math.round((refTotal / (refTarget || 1)) * 100));
+
+      const label = isObs ? 'Observation' : isAssist ? 'Assistant Teaching' : isPrac ? 'Practice / Student Teaching' : 'Self-Practice';
+      const targetKey = isObs ? 'observationTarget' : isAssist ? 'assistantTarget' : isPrac ? 'practiceTarget' : 'selfPracticeTarget';
+      const focusPlaceholder = isObs ? 'Mat / Reformer Obs' : isAssist ? 'Mat / Reformer Assist' : isPrac ? 'Solo Practice' : 'Personal Flow / Mat';
+      const detailPlaceholder = isObs ? 'e.g., Reformer I w/ Mary' : isAssist ? 'e.g., Assisting Reformer I' : isPrac ? 'e.g., 1:1 w/ Friend' : 'e.g., Morning Mat & Reformer';
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Studio Experience</p>
+              <h2 class="font-serif-display text-4xl font-medium text-charcoal">Hours Log</h2>
+            </div>
+            <div class="inline-flex bg-cream p-1 rounded-xl border border-sand self-start flex-wrap gap-0.5">
+              <button onclick="window.hoursSubTab='observation'; render();" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${isObs ? 'bg-white text-charcoal shadow-sm' : 'text-charcoal-muted'}">Observation</button>
+              <button onclick="window.hoursSubTab='assistant'; render();" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${isAssist ? 'bg-white text-charcoal shadow-sm' : 'text-charcoal-muted'}">Assistant Teaching</button>
+              <button onclick="window.hoursSubTab='practice'; render();" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${isPrac ? 'bg-white text-charcoal shadow-sm' : 'text-charcoal-muted'}">Practice Teaching</button>
+              <button onclick="window.hoursSubTab='selfPractice'; render();" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${isSelf ? 'bg-white text-charcoal shadow-sm' : 'text-charcoal-muted'}">Self-Practice</button>
+            </div>
+          </div>
+
+          <div class="card-soft rounded-2xl p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-charcoal-subtle">${label}</p>
+                <div class="font-serif-display text-5xl font-semibold text-charcoal">${total} <span class="text-2xl text-charcoal-subtle">/ ${target} hrs</span></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs text-charcoal-muted">Editable Goal (hrs):</label>
+                <input type="number" min="1" step="1" value="${target}" onchange="updateHoursTarget('${targetKey}', this.value)"
+                  class="w-20 px-3 py-1.5 rounded-lg bg-alabaster border border-sand text-sm text-charcoal text-center focus:outline-none focus:border-sage" />
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
+              <div class="h-full ${(isPrac || isAssist) ? 'bg-terracotta' : 'bg-sage'} rounded-full transition-all" style="width:${pct}%"></div>
+            </div>
+            <div class="pt-3 border-t border-sand/60 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-charcoal-muted">
+              <div class="bg-alabaster/80 rounded-xl p-3.5 border border-sand/60 space-y-2">
+                <div class="flex items-center justify-between">
+                  <p class="font-medium text-charcoal">Mat</p>
+                  <span class="font-semibold text-charcoal">${matTotal} <span class="font-normal text-charcoal-subtle">/ ${matTarget}h</span></span>
+                </div>
+                <div class="w-full h-1.5 bg-cream rounded-full overflow-hidden">
+                  <div class="h-full bg-sage rounded-full transition-all" style="width:${matPct}%"></div>
+                </div>
+              </div>
+              <div class="bg-alabaster/80 rounded-xl p-3.5 border border-sand/60 space-y-2">
+                <div class="flex items-center justify-between">
+                  <p class="font-medium text-charcoal">Reformer</p>
+                  <span class="font-semibold text-charcoal">${refTotal} <span class="font-normal text-charcoal-subtle">/ ${refTarget}h</span></span>
+                </div>
+                <div class="w-full h-1.5 bg-cream rounded-full overflow-hidden">
+                  <div class="h-full bg-terracotta rounded-full transition-all" style="width:${refPct}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Log Form -->
+          <form onsubmit="addHourEntry(event, '${window.hoursSubTab}')" class="card-soft rounded-2xl p-5 grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+            <div class="md:col-span-2 min-w-0 overflow-hidden">
+              <label class="block text-[10px] uppercase tracking-wider text-charcoal-subtle mb-1">Date</label>
+              <input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}" class="block w-full max-w-full box-border px-2.5 py-2 rounded-lg bg-alabaster border border-sand text-xs" />
+            </div>
+            <div class="md:col-span-2 min-w-0 overflow-hidden">
+              <label class="block text-[10px] uppercase tracking-wider text-charcoal-subtle mb-1">Apparatus</label>
+              <select name="apparatus" required class="block w-full max-w-full box-border px-2.5 py-2 rounded-lg bg-alabaster border border-sand text-xs">
+                <option value="Mat">Mat</option>
+                <option value="Reformer">Reformer</option>
+              </select>
+            </div>
+            <div class="md:col-span-2 min-w-0 overflow-hidden">
+              <label class="block text-[10px] uppercase tracking-wider text-charcoal-subtle mb-1">Type / Focus</label>
+              <input name="focus" type="text" required placeholder="${focusPlaceholder}" class="block w-full max-w-full box-border px-3 py-2 rounded-lg bg-alabaster border border-sand text-xs" />
+            </div>
+            <div class="md:col-span-4 min-w-0 overflow-hidden">
+              <label class="block text-[10px] uppercase tracking-wider text-charcoal-subtle mb-1">${isSelf ? 'Session / Notes' : 'Class / Instructor / Client'}</label>
+              <input name="detail" type="text" required placeholder="${detailPlaceholder}" class="block w-full max-w-full box-border px-3 py-2 rounded-lg bg-alabaster border border-sand text-xs" />
+            </div>
+            <div class="md:col-span-2 min-w-0 overflow-hidden">
+              <label class="block text-[10px] uppercase tracking-wider text-charcoal-subtle mb-1">Hours</label>
+              <input name="hours" type="number" step="0.25" min="0.25" required placeholder="1.0" class="block w-full max-w-full box-border px-3 py-2 rounded-lg bg-alabaster border border-sand text-xs" />
+            </div>
+            <div class="md:col-span-9 min-w-0 overflow-hidden">
+              <input name="notes" type="text" placeholder="Optional notes or takeaways..." class="block w-full max-w-full box-border px-3 py-2 rounded-lg bg-alabaster border border-sand text-xs" />
+            </div>
+            <div class="md:col-span-3">
+              <button type="submit" class="w-full px-4 py-2 rounded-lg bg-sage text-white text-xs font-medium hover:bg-sage-dark transition h-[34px]">+ Log Hours</button>
+            </div>
+          </form>
+
+          <!-- History Table -->
+          <div class="card-soft rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-alabaster border-b border-sand text-[11px] uppercase tracking-wider text-charcoal-subtle">
+                    <th class="px-4 py-3 font-medium">Date</th>
+                    <th class="px-4 py-3 font-medium">Mat / Reformer</th>
+                    <th class="px-4 py-3 font-medium">Focus</th>
+                    <th class="px-4 py-3 font-medium">Class / Client</th>
+                    <th class="px-4 py-3 font-medium">Hours</th>
+                    <th class="px-4 py-3 font-medium">Notes</th>
+                    <th class="px-4 py-3 text-right font-medium"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-sand/60 text-xs">
+                  ${logs.length ? logs.map(l => `
+                    <tr class="hover:bg-alabaster/50">
+                      <td class="px-4 py-3 whitespace-nowrap">${esc(l.date)}</td>
+                      <td class="px-4 py-3 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-medium border ${l.apparatus === 'Reformer' ? 'bg-terracotta-light text-terracotta-dark border-terracotta/25' : l.apparatus === 'Mat' ? 'bg-sage-light text-sage-dark border-sage/20' : 'bg-cream text-charcoal-muted border-sand'}">${esc(l.apparatus || '—')}</span>
+                      </td>
+                      <td class="px-4 py-3">${esc(l.focus)}</td>
+                      <td class="px-4 py-3 font-medium text-charcoal">${esc(l.detail)}</td>
+                      <td class="px-4 py-3">${l.hours}h</td>
+                      <td class="px-4 py-3 text-charcoal-muted">${esc(l.notes)}</td>
+                      <td class="px-4 py-3 text-right">
+                        <button onclick="deleteHourEntry('${window.hoursSubTab}', '${l.id}')" class="text-charcoal-subtle hover:text-terracotta-dark"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </td>
+                    </tr>
+                  `).join('') : `<tr><td colspan="7" class="px-4 py-8 text-center text-charcoal-subtle">No hours logged yet. Use the form above to record your first session.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    window.updateHoursTarget = function(key, val) {
+      state.hours[key] = Math.max(1, parseInt(val) || 1);
+      saveState(); render();
+    };
+    window.addHourEntry = function(e, type) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const entry = {
+        id: uid('hr'),
+        date: fd.get('date'),
+        apparatus: fd.get('apparatus') || 'Mat',
+        focus: fd.get('focus'),
+        detail: fd.get('detail'),
+        hours: parseFloat(fd.get('hours')) || 0,
+        notes: fd.get('notes') || ''
+      };
+      if (type === 'observation') state.hours.observationLogs.unshift(entry);
+      else if (type === 'assistant') {
+        if (!state.hours.assistantLogs) state.hours.assistantLogs = [];
+        state.hours.assistantLogs.unshift(entry);
+      } else if (type === 'practice') state.hours.practiceLogs.unshift(entry);
+      else {
+        if (!state.hours.selfPracticeLogs) state.hours.selfPracticeLogs = [];
+        state.hours.selfPracticeLogs.unshift(entry);
+      }
+      saveState(); render(); showToast('Hours logged');
+    };
+    window.deleteHourEntry = function(type, id) {
+      if (type === 'observation') state.hours.observationLogs = state.hours.observationLogs.filter(x => x.id !== id);
+      else if (type === 'assistant') state.hours.assistantLogs = (state.hours.assistantLogs || []).filter(x => x.id !== id);
+      else if (type === 'practice') state.hours.practiceLogs = state.hours.practiceLogs.filter(x => x.id !== id);
+      else state.hours.selfPracticeLogs = (state.hours.selfPracticeLogs || []).filter(x => x.id !== id);
+      saveState(); render();
+    };
+
+    // 5. WEEKLY PLANNING VIEW
+    function renderWeekly() {
+      const monday = getMonday(window.activeWeekOffset);
+      const weekKey = formatDateISO(monday);
+      if (!state.weeklyPlans[weekKey]) {
+        state.weeklyPlans[weekKey] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => ({
+          day: d, bandwidth: 'Medium', plan: '', tag: 'Pre-Work'
+        }));
+      }
+      const days = state.weeklyPlans[weekKey];
+      const endSun = new Date(monday);
+      endSun.setDate(monday.getDate() + 6);
+      const labelRange = `${monday.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${endSun.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Balance Around Work</p>
+              <h2 class="font-serif-display text-4xl font-medium text-charcoal">Weekly Planner</h2>
+            </div>
+            <div class="inline-flex items-center gap-2 bg-white border border-sand rounded-xl px-2 py-1.5">
+              <button onclick="window.activeWeekOffset--; render();" class="p-1.5 rounded-lg hover:bg-cream"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <span class="text-xs font-medium px-2 min-w-[160px] text-center">${labelRange}</span>
+              <button onclick="window.activeWeekOffset++; render();" class="p-1.5 rounded-lg hover:bg-cream"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+              ${window.activeWeekOffset !== 0 ? `<button onclick="window.activeWeekOffset=0; render();" class="text-[11px] text-sage-dark px-2 hover:underline">Today</button>` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-3">
+            ${days.map((d, idx) => {
+              const dt = new Date(monday);
+              dt.setDate(monday.getDate() + idx);
+              return `
+                <div class="card-soft rounded-2xl p-3.5 flex flex-col gap-3">
+                  <div class="flex items-center justify-between border-b border-sand/60 pb-2">
+                    <span class="font-serif-display text-xl font-medium">${d.day}</span>
+                    <span class="text-[11px] text-charcoal-subtle">${dt.getDate()}</span>
+                  </div>
+                  <div>
+                    <label class="block text-[9px] uppercase tracking-wider text-charcoal-subtle mb-1">Work Bandwidth</label>
+                    <select onchange="updateWeekDay('${weekKey}', ${idx}, 'bandwidth', this.value)"
+                      class="w-full px-2 py-1 rounded-lg bg-alabaster border border-sand text-[11px] focus:outline-none">
+                      ${['Light', 'Medium', 'Heavy', 'Off / Rest'].map(b => `<option value="${b}" ${d.bandwidth === b ? 'selected' : ''}>${b}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[9px] uppercase tracking-wider text-charcoal-subtle mb-1">Focus Tag</label>
+                    <select onchange="updateWeekDay('${weekKey}', ${idx}, 'tag', this.value)"
+                      class="w-full px-2 py-1 rounded-lg bg-sage-light/60 border border-sage/20 text-[11px] text-sage-dark focus:outline-none">
+                      ${['Pre-Work', 'Intensive', 'Observation', 'Practice Teaching', 'Study', 'Rest'].map(t => `<option value="${t}" ${d.tag === t ? 'selected' : ''}>${t}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="flex-1">
+                    <label class="block text-[9px] uppercase tracking-wider text-charcoal-subtle mb-1">Pilates Plan</label>
+                    <textarea rows="4" onchange="updateWeekDay('${weekKey}', ${idx}, 'plan', this.value)" placeholder="Plan a light block..."
+                      class="w-full px-2 py-1.5 rounded-lg bg-alabaster/70 border border-sand/70 text-[11px] focus:outline-none focus:border-sage resize-none">${esc(d.plan)}</textarea>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+    window.updateWeekDay = function(weekKey, idx, field, val) {
+      if (state.weeklyPlans[weekKey]?.[idx]) {
+        state.weeklyPlans[weekKey][idx][field] = val;
+        saveState();
+      }
+    };
+
+    // 6. CHECKLIST
+    function renderChecklist() {
+      const cats = ['All', 'Pre-Work', 'Intensives', 'Exams', 'Admin/Studio', 'Apprentice Path'];
+      const items = window.checklistFilter === 'All' ? state.checklist : state.checklist.filter(c => c.category === window.checklistFilter);
+      return `
+        <div class="space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Action Items</p>
+            <h2 class="font-serif-display text-4xl font-medium text-charcoal">Checklist</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${cats.map(cat => `
+              <button onclick="window.checklistFilter='${cat}'; render();" class="px-3.5 py-1.5 rounded-full text-xs border transition ${window.checklistFilter === cat ? 'bg-sage text-white border-sage' : 'bg-white text-charcoal-muted border-sand hover:bg-cream'}">${cat}</button>
+            `).join('')}
+          </div>
+
+          <form onsubmit="addChecklistItem(event)" class="card-soft rounded-2xl p-5 flex flex-col sm:flex-row gap-3">
+            <input name="text" type="text" required placeholder="Add a new checklist item..." class="flex-1 px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-sm focus:outline-none focus:border-sage" />
+            <select name="category" class="px-3 py-2 rounded-xl bg-alabaster border border-sand text-xs">
+              ${cats.slice(1).map(cat => `<option value="${cat}">${cat}</option>`).join('')}
+            </select>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark transition">Add</button>
+          </form>
+
+          <div class="card-soft rounded-2xl divide-y divide-sand/60">
+            ${items.length ? items.map(item => `
+              <div class="p-4 flex items-center justify-between gap-3 hover:bg-alabaster/50 transition">
+                <label class="flex items-start gap-3 flex-1 cursor-pointer">
+                  <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" class="mt-0.5 rounded border-sand text-sage focus:ring-sage" />
+                  <div class="flex-1 min-w-0">
+                    <p class="text-sm ${item.done ? 'line-through text-charcoal-subtle' : 'text-charcoal'}">${esc(item.text)}</p>
+                    <span class="text-[11px] text-charcoal-subtle">${esc(item.category)}</span>
+                  </div>
+                </label>
+                <button onclick="deleteChecklistItem('${item.id}')" class="text-charcoal-subtle hover:text-terracotta-dark p-1" title="Remove">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            `).join('') : `<div class="p-8 text-center text-sm text-charcoal-subtle">No items in this category yet.</div>`}
+          </div>
+        </div>
+      `;
+    }
+    window.addChecklistItem = function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.checklist.unshift({ id: uid('c'), text: fd.get('text'), category: fd.get('category'), done: false });
+      saveState(); render(); showToast('Checklist item added');
+    };
+    window.toggleChecklistItem = function(id) {
+      const item = state.checklist.find(c => c.id === id);
+      if (item) { item.done = !item.done; saveState(); render(); }
+    };
+    window.deleteChecklistItem = function(id) {
+      state.checklist = state.checklist.filter(c => c.id !== id);
+      saveState(); render();
+    };
+
+    // 7. Q&A (Weekly Q&A Sessions + Questions for Mary & Studio)
+    function renderQuestions() {
+      if (!state.qaSessions) state.qaSessions = [];
+      const items = window.questionFilter === 'All' ? state.questions : state.questions.filter(q => q.recipient === window.questionFilter);
+      return `
+        <div class="space-y-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Studio Communication</p>
+            <h2 class="font-serif-display text-4xl font-medium text-charcoal">Q&A</h2>
+            <p class="text-sm text-charcoal-muted mt-1">Track your weekly Q&A session dates alongside your ongoing questions for Mary and the studio.</p>
+          </div>
+
+          <!-- Weekly Q&A Sessions Section -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif-display text-2xl font-medium text-charcoal">Weekly Q&A Sessions</h3>
+              <button onclick="addQaSession()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Session
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${state.qaSessions.length ? state.qaSessions.map(s => `
+                <div class="card-soft rounded-2xl p-4 space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+                      <input type="checkbox" ${s.completed ? 'checked' : ''} onchange="updateQaSession('${s.id}', 'completed', this.checked)" class="rounded border-sand text-sage focus:ring-sage" />
+                      <input type="text" value="${esc(s.date)}" onchange="updateQaSession('${s.id}', 'date', this.value)" placeholder="Date & time (e.g., Tue, Jan 19 · 6 PM)"
+                        class="flex-1 text-sm font-medium bg-transparent ${s.completed ? 'line-through text-charcoal-subtle' : 'text-charcoal'} focus:outline-none border-b border-transparent focus:border-sand" />
+                    </label>
+                    <button onclick="deleteQaSession('${s.id}')" class="text-charcoal-subtle hover:text-terracotta-dark p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                  <input type="text" value="${esc(s.notes)}" onchange="updateQaSession('${s.id}', 'notes', this.value)" placeholder="Topics, link, or takeaways..."
+                    class="w-full px-3 py-1.5 rounded-lg bg-alabaster border border-sand/70 text-xs text-charcoal-muted focus:outline-none focus:border-sage" />
+                </div>
+              `).join('') : `
+                <div class="md:col-span-2 card-soft rounded-2xl p-6 text-center text-sm text-charcoal-subtle">
+                  No weekly Q&A sessions scheduled yet. Share your dates here or click <strong>+ Add Session</strong> to add one.
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Regular Questions Section -->
+          <div class="space-y-4 pt-4 border-t border-sand/70">
+            <h3 class="font-serif-display text-2xl font-medium text-charcoal">Questions for Mary & the Studio</h3>
+            <div class="flex gap-2">
+              ${['All', 'Mary', 'Studio', 'Both'].map(r => `
+                <button onclick="window.questionFilter='${r}'; render();" class="px-3.5 py-1.5 rounded-full text-xs border transition ${window.questionFilter === r ? 'bg-sage text-white border-sage' : 'bg-white text-charcoal-muted border-sand hover:bg-cream'}">${r}</button>
+              `).join('')}
+            </div>
+
+            <form onsubmit="addQuestion(event)" class="card-soft rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <input name="question" type="text" required placeholder="What would you like to ask Mary or the studio?" class="sm:col-span-6 px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-sm focus:outline-none focus:border-sage" />
+              <select name="recipient" class="sm:col-span-2 px-3 py-2 rounded-xl bg-alabaster border border-sand text-xs">
+                <option value="Mary">Mary</option><option value="Studio">Studio</option><option value="Both">Both</option>
+              </select>
+              <select name="priority" class="sm:col-span-2 px-3 py-2 rounded-xl bg-alabaster border border-sand text-xs">
+                <option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option>
+              </select>
+              <button type="submit" class="sm:col-span-2 px-4 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark">Add</button>
+            </form>
+
+            <div class="space-y-4">
+              ${items.map(q => `
+                <div class="card-soft rounded-2xl p-5 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cream text-charcoal-muted">${esc(q.recipient)}</span>
+                      <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-terracotta-light text-terracotta-dark">${esc(q.priority)}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <select onchange="updateQuestion('${q.id}', 'status', this.value)" class="px-2.5 py-1 rounded-lg border text-xs ${getStatusBadge(q.status)}">
+                        ${['Open', 'Asked', 'Answered'].map(s => `<option value="${s}" ${q.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                      </select>
+                      <button onclick="deleteQuestion('${q.id}')" class="text-charcoal-subtle hover:text-terracotta-dark p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+                  </div>
+                  <p class="text-sm font-medium text-charcoal">${esc(q.question)}</p>
+                  <textarea rows="2" onchange="updateQuestion('${q.id}', 'answer', this.value)" placeholder="Record answer or studio response here..."
+                    class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand/70 text-xs focus:outline-none focus:border-sage">${esc(q.answer)}</textarea>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    window.addQaSession = function() {
+      if (!state.qaSessions) state.qaSessions = [];
+      state.qaSessions.push({ id: uid('qa'), date: 'Date & time TBD', notes: '', completed: false });
+      saveState(); render();
+    };
+    window.updateQaSession = function(id, field, val) {
+      const s = (state.qaSessions || []).find(x => x.id === id);
+      if (s) { s[field] = val; saveState(); if (field === 'completed') render(); }
+    };
+    window.deleteQaSession = function(id) {
+      state.qaSessions = (state.qaSessions || []).filter(x => x.id !== id);
+      saveState(); render();
+    };
+    window.addQuestion = function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.questions.unshift({ id: uid('q'), question: fd.get('question'), recipient: fd.get('recipient'), priority: fd.get('priority'), status: 'Open', answer: '' });
+      saveState(); render();
+    };
+    window.updateQuestion = function(id, field, val) {
+      const q = state.questions.find(x => x.id === id);
+      if (q) { q[field] = val; saveState(); if (field === 'status') render(); }
+    };
+    window.deleteQuestion = function(id) {
+      state.questions = state.questions.filter(x => x.id !== id);
+      saveState(); render();
+    };
+
+    // 8. PACING & DECISIONS
+    function renderDecisions() {
+      return `
+        <div class="space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Full-Time Work Balance</p>
+            <h2 class="font-serif-display text-4xl font-medium text-charcoal">Pacing & Decisions Log</h2>
+          </div>
+
+          <form onsubmit="addDecision(event)" class="card-soft rounded-2xl p-5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input name="title" type="text" required placeholder="Decision title..." class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-sm" />
+              <select name="category" class="px-3 py-2 rounded-xl bg-alabaster border border-sand text-xs">
+                <option>Pacing</option><option>Work Balance</option><option>Apprentice Path</option><option>Schedule</option>
+              </select>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <textarea name="details" rows="2" placeholder="Trade-offs, thoughts, or context..." class="flex-1 px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs"></textarea>
+              <button type="submit" class="self-end px-4 py-2.5 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark">Log Decision</button>
+            </div>
+          </form>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${state.decisions.map(d => `
+              <div class="card-soft rounded-2xl p-5 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-charcoal-subtle">${esc(d.category)} • ${esc(d.date)}</span>
+                    <h3 class="font-serif-display text-2xl font-medium text-charcoal">${esc(d.title)}</h3>
+                  </div>
+                  <button onclick="deleteDecision('${d.id}')" class="text-charcoal-subtle hover:text-terracotta-dark"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+                <select onchange="updateDecision('${d.id}', 'status', this.value)" class="px-2.5 py-1 rounded-lg border text-xs ${getStatusBadge(d.status)}">
+                  ${['Considering', 'Decided', 'Revisit Later'].map(s => `<option value="${s}" ${d.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+                <textarea rows="3" onchange="updateDecision('${d.id}', 'details', this.value)"
+                  class="w-full px-3 py-2 rounded-xl bg-alabaster border border-sand/60 text-xs text-charcoal-muted focus:outline-none focus:border-sage">${esc(d.details)}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    window.addDecision = function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.decisions.unshift({ id: uid('d'), title: fd.get('title'), category: fd.get('category'), status: 'Considering', date: new Date().toISOString().slice(0,10), details: fd.get('details') || '' });
+      saveState(); render();
+    };
+    window.updateDecision = function(id, field, val) {
+      const d = state.decisions.find(x => x.id === id);
+      if (d) { d[field] = val; saveState(); if (field === 'status') render(); }
+    };
+    window.deleteDecision = function(id) {
+      state.decisions = state.decisions.filter(x => x.id !== id);
+      saveState(); render();
+    };
+
+    // 9. NOTES AREA
+    function renderNotes() {
+      const tags = ['All', 'Anatomy', 'Cueing', 'Choreography', 'Study Notes', 'General'];
+      const filtered = state.notes.filter(n => {
+        const tagOk = window.notesTagFilter === 'All' || n.tag === window.notesTagFilter;
+        const searchOk = !window.notesSearch || n.title.toLowerCase().includes(window.notesSearch.toLowerCase()) || n.content.toLowerCase().includes(window.notesSearch.toLowerCase());
+        return tagOk && searchOk;
+      });
+      return `
+        <div class="space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Reflections & Study</p>
+            <h2 class="font-serif-display text-4xl font-medium text-charcoal">Notes & Journal</h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+            <div class="flex flex-wrap gap-2">
+              ${tags.map(t => `
+                <button onclick="window.notesTagFilter='${t}'; render();" class="px-3 py-1.5 rounded-full text-xs border transition ${window.notesTagFilter === t ? 'bg-sage text-white border-sage' : 'bg-white text-charcoal-muted border-sand hover:bg-cream'}">${t}</button>
+              `).join('')}
+            </div>
+            <input type="text" value="${esc(window.notesSearch)}" oninput="window.notesSearch=this.value; render();" placeholder="Search notes..." class="px-3.5 py-1.5 rounded-xl bg-white border border-sand text-xs w-full sm:w-52 focus:outline-none focus:border-sage" />
+          </div>
+
+          <form onsubmit="addNote(event)" class="card-soft rounded-2xl p-5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input name="title" type="text" required placeholder="Note title..." class="sm:col-span-3 px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-sm" />
+              <select name="tag" class="px-3 py-2 rounded-xl bg-alabaster border border-sand text-xs">
+                ${tags.slice(1).map(t => `<option>${t}</option>`).join('')}
+              </select>
+            </div>
+            <textarea name="content" rows="3" required placeholder="Write your reflection, anatomy cue, or class idea..." class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark">Save Note</button>
+            </div>
+          </form>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.map(n => `
+              <div class="card-soft rounded-2xl p-5 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-cream text-charcoal-muted">${esc(n.tag)}</span>
+                    <span class="text-[11px] text-charcoal-subtle ml-2">${esc(n.date)}</span>
+                  </div>
+                  <button onclick="deleteNote('${n.id}')" class="text-charcoal-subtle hover:text-terracotta-dark"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+                <h3 class="font-serif-display text-2xl font-medium text-charcoal">${esc(n.title)}</h3>
+                <textarea rows="4" onchange="updateNote('${n.id}', this.value)" class="w-full px-3 py-2 rounded-xl bg-alabaster/70 border border-sand/60 text-xs text-charcoal-muted focus:outline-none focus:border-sage">${esc(n.content)}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    window.addNote = function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.notes.unshift({ id: uid('n'), title: fd.get('title'), tag: fd.get('tag'), date: new Date().toISOString().slice(0,10), content: fd.get('content') });
+      saveState(); render(); showToast('Note saved');
+    };
+    window.updateNote = function(id, val) {
+      const n = state.notes.find(x => x.id === id);
+      if (n) { n.content = val; saveState(); }
+    };
+    window.deleteNote = function(id) {
+      state.notes = state.notes.filter(x => x.id !== id);
+      saveState(); render();
+    };
+
+    // Boot
+    render();
+    initFirebase();
+  </script>
+</body>
+</html>
