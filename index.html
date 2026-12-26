@@ -390,10 +390,14 @@
       const syncLabel = document.getElementById('syncLabel');
       const modalStatus = document.getElementById('modalSyncStatus');
       try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          throw new Error('Local session mode');
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const firebaseConfig = {
+          apiKey: "AIzaSyAVKrq7VRgrOQiNVrgGX6BecNxrfpJ7v7M",
+          authDomain: "pilates-training-ecbba.firebaseapp.com",
+          projectId: "pilates-training-ecbba",
+          storageBucket: "pilates-training-ecbba.firebasestorage.app",
+          messagingSenderId: "74419043754",
+          appId: "1:74419043754:web:a9ce2fdb4f5d90d0aa7fd3"
+        };
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
         auth = getAuth(app);
