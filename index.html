@@ -292,6 +292,27 @@
           { id: 'int2', title: 'Weekend 2 Intensive', dates: 'Feb 5–7, 2027', topics: 'Fri 4:30–8:30 PM (Bellevue) · Sat 11 AM–6 PM (Bellevue) · Sun 1–6 PM (North Bend)', instructor: 'Mary', completed: false, takeaways: '' },
           { id: 'int3', title: 'Weekend 3 Intensive', dates: 'Mar 5–7, 2027', topics: 'Fri 4:30–8:30 PM (Bellevue) · Sat 11 AM–6 PM (Bellevue) · Sun 1–6 PM (North Bend)', instructor: 'Mary', completed: false, takeaways: '' }
         ],
+        homework: [
+          // Written Class Plans (must be approved before filming)
+          { id: 'hw1', group: 'Written Homework', title: 'Beginner Mat Class Plan (30 min)', detail: 'Clear beginning/middle/end, strong flow, foundational exercises, slower pacing & simple cueing.', status: 'Not Started', notes: '' },
+          { id: 'hw2', group: 'Written Homework', title: 'Intermediate Mat Class Plan (30 min)', detail: 'More dynamic movement, increased coordination/control, layered progressions & greater flow.', status: 'Not Started', notes: '' },
+          { id: 'hw3', group: 'Written Homework', title: 'Beginner Reformer Class Plan (50 min)', detail: 'Foundational exercises, clear spring/setup transitions, more support & stability.', status: 'Not Started', notes: '' },
+          { id: 'hw4', group: 'Written Homework', title: 'Intermediate Reformer Class Plan (50 min)', detail: 'Progressive strengthening, integration/full-body work, smooth transitions & complexity.', status: 'Not Started', notes: '' },
+          // Fundamentals Videos (3 required, 2–3 min each)
+          { id: 'hw5', group: 'Fundamentals Videos', title: 'Neutral Pelvis (2–3 min)', detail: 'Teach to another person. Include: What it is, Why it matters in Pilates, How to do it.', status: 'Not Started', notes: '' },
+          { id: 'hw6', group: 'Fundamentals Videos', title: 'Pilates Breath (2–3 min)', detail: 'Teach to another person. Include: What it is, Why it matters in Pilates, How to do it.', status: 'Not Started', notes: '' },
+          { id: 'hw7', group: 'Fundamentals Videos', title: 'Core Activation (2–3 min)', detail: 'Teach to another person. Include: What it is, Why it matters in Pilates, How to do it.', status: 'Not Started', notes: '' },
+          // Class Teaching Videos (4 required, upload to Shared Drive)
+          { id: 'hw8', group: 'Teaching Videos', title: 'Beginner Mat Class Video (30 min)', detail: 'Class plan must be approved first. 1–2 real people, both visible, NO music. Label: Name_Beginner_Mat.mp4', status: 'Not Started', notes: '' },
+          { id: 'hw9', group: 'Teaching Videos', title: 'Intermediate Mat Class Video (30 min)', detail: 'Class plan must be approved first. 1–2 real people, both visible, NO music. Label: Name_Intermediate_Mat.mp4', status: 'Not Started', notes: '' },
+          { id: 'hw10', group: 'Teaching Videos', title: 'Beginner Reformer Class Video (50 min)', detail: 'Class plan must be approved first. 1–2 real people, both visible, NO music. Label: Name_Beginner_Reformer.mp4', status: 'Not Started', notes: '' },
+          { id: 'hw11', group: 'Teaching Videos', title: 'Intermediate Reformer Class Video (50 min)', detail: 'Class plan must be approved first. 1–2 real people, both visible, NO music. Label: Name_Intermediate_Reformer.mp4', status: 'Not Started', notes: '' },
+          // Quizzes & Repertoire Mastery
+          { id: 'hw12', group: 'Quizzes & Mastery', title: 'Quiz #1 (Weekend Workshop)', detail: 'Reinforces course material & assesses understanding during weekend workshops.', status: 'Not Started', notes: '' },
+          { id: 'hw13', group: 'Quizzes & Mastery', title: 'Quiz #2 (Weekend Workshop)', detail: 'Reinforces course material & assesses understanding during weekend workshops.', status: 'Not Started', notes: '' },
+          { id: 'hw14', group: 'Quizzes & Mastery', title: 'Quiz #3 (Weekend Workshop)', detail: 'Reinforces course material & assesses understanding during weekend workshops.', status: 'Not Started', notes: '' },
+          { id: 'hw15', group: 'Quizzes & Mastery', title: 'Repertoire Mastery (Mat & Reformer)', detail: 'Know name, equipment setup, spring settings, starting position, choreography & principles without manual.', status: 'Not Started', notes: '' }
+        ],
         exams: [
           {
             id: 'ex1',
@@ -316,6 +337,18 @@
               { id: 'ec6', text: 'Confirm spring changes & prop transitions feel smooth', done: false }
             ],
             notes: ''
+          },
+          {
+            id: 'ex3',
+            title: 'Exercise Demonstration',
+            status: 'Not Started',
+            targetDate: 'Flexible / TBD',
+            checklist: [
+              { id: 'ec7', text: 'Demonstrate selected Mat & Reformer exercises independently', done: false },
+              { id: 'ec8', text: 'Confirm equipment setup, spring settings, form & control', done: false },
+              { id: 'ec9', text: 'Practice modifications & prop adjustments while keeping intention', done: false }
+            ],
+            notes: ''
           }
         ],
         hours: {
@@ -337,9 +370,12 @@
           { id: 'c1', text: 'Set up quiet study corner and binder for pre-work manuals', category: 'Pre-Work', done: true },
           { id: 'c2', text: 'Finish Modules 1–7 (Foundation & Mat) before Weekend 1 (Jan 29, 2027)', category: 'Pre-Work', done: false },
           { id: 'c3', text: 'Confirm intensive weekend dates on work calendar', category: 'Intensives', done: false },
-          { id: 'c4', text: 'Ask studio about best classes to observe on evenings/weekends', category: 'Admin/Studio', done: false },
-          { id: 'c5', text: 'Outline potential apprentice path timeline with Mary', category: 'Apprentice Path', done: false },
-          { id: 'c6', text: 'Gather exam study guide and format details', category: 'Exams', done: false }
+          { id: 'c4', text: 'Submit 4 written class plans for approval BEFORE filming teaching videos', category: 'Exams', done: false },
+          { id: 'c5', text: 'Film & upload 3 Fundamentals videos (2–3 min each, taught to another person)', category: 'Exams', done: false },
+          { id: 'c6', text: 'Film & upload 4 Class Teaching videos (no music, both instructor & client visible)', category: 'Exams', done: false },
+          { id: 'c7', text: 'Ask studio about best classes to observe on evenings/weekends', category: 'Admin/Studio', done: false },
+          { id: 'c8', text: 'Outline potential apprentice path timeline with Mary', category: 'Apprentice Path', done: false },
+          { id: 'c9', text: 'Gather exam study guide and format details', category: 'Exams', done: false }
         ],
         questions: [
           { id: 'q1', recipient: 'Mary', status: 'Open', priority: 'High', question: 'What is the ideal order for starting observation hours vs. finishing all 7 pre-work modules?', answer: '' },
@@ -402,11 +438,8 @@
         db = getFirestore(app);
         auth = getAuth(app);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
+        // Always use anonymous auth with this personal Firebase project
+        await signInAnonymously(auth);
 
         if (!auth.currentUser) throw new Error('No user');
         userId = auth.currentUser.uid;
@@ -415,6 +448,10 @@
         const snap = await getDoc(docRef);
         if (snap.exists() && snap.data().payload) {
           state = JSON.parse(snap.data().payload);
+          // Backfill homework array if loading an older saved snapshot
+          if (!state.homework || !state.homework.length) {
+            state.homework = getDefaultState().homework;
+          }
         } else {
           await setDoc(docRef, { payload: JSON.stringify(state), updatedAt: new Date().toISOString() });
         }
@@ -424,6 +461,7 @@
         modalStatus.textContent = 'Connected & Synced';
         render();
       } catch (err) {
+        console.error('Firebase init failed:', err);
         syncDot.className = 'w-2 h-2 rounded-full bg-terracotta';
         syncLabel.textContent = 'Session mode';
         modalStatus.textContent = 'Local Session (Use JSON Backup)';
@@ -773,7 +811,7 @@
 
             <div class="card-soft rounded-2xl p-6">
               <div class="flex items-center justify-between mb-4">
-                <h3 class="font-serif-display text-2xl font-medium">Open Questions for Mary & Studio</h3>
+                <h3 class="font-serif-display text-2xl font-medium">Open Questions</h3>
                 <button onclick="switchTab('questions')" class="text-xs text-sage-dark hover:underline">View all</button>
               </div>
               <div class="space-y-3">
@@ -851,6 +889,7 @@
 
     // 3. TRAINING TRACKER
     function renderTraining() {
+      const hwCount = (state.homework || []).length;
       return `
         <div class="space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -858,72 +897,77 @@
               <p class="text-xs uppercase tracking-[0.18em] text-sage-dark font-medium mb-1">Curriculum</p>
               <h2 class="font-serif-display text-4xl font-medium text-charcoal">Training Tracker</h2>
             </div>
-            <div class="inline-flex bg-cream p-1 rounded-xl border border-sand self-start">
-              ${[['prework', `Modules (${state.preworkModules.length})`], ['intensives', 'Intensives'], ['exams', 'Exams']].map(([id, label]) => `
+            <div class="inline-flex bg-cream p-1 rounded-xl border border-sand self-start flex-wrap gap-0.5">
+              ${[['prework', `Modules (${state.preworkModules.length})`], ['homework', `Homework (${hwCount})`], ['intensives', 'Intensives'], ['exams', 'Exams']].map(([id, label]) => `
                 <button onclick="window.trainingSubTab='${id}'; render();" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${window.trainingSubTab === id ? 'bg-white text-charcoal shadow-sm' : 'text-charcoal-muted hover:text-charcoal'}">${label}</button>
               `).join('')}
             </div>
           </div>
-          ${window.trainingSubTab === 'prework' ? renderPreWork() : window.trainingSubTab === 'intensives' ? renderIntensives() : renderExams()}
+          ${window.trainingSubTab === 'prework' ? renderPreWork() : window.trainingSubTab === 'homework' ? renderHomework() : window.trainingSubTab === 'intensives' ? renderIntensives() : renderExams()}
         </div>
       `;
     }
 
-    function renderPreWork() {
+    function renderHomework() {
+      if (!state.homework || !state.homework.length) {
+        state.homework = getDefaultState().homework;
+      }
+      const doneCount = state.homework.filter(h => h.status === 'Complete' || h.status === 'Completed' || h.status === 'Approved').length;
+      const groups = ['Written Homework', 'Fundamentals Videos', 'Teaching Videos', 'Quizzes & Mastery'];
+      const pct = state.homework.length ? Math.round((doneCount / state.homework.length) * 100) : 0;
+
       return `
-        <div class="space-y-4">
-          <div class="card-soft rounded-2xl p-5 bg-gradient-to-br from-sage-light/60 via-white to-alabaster border border-sage/20 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div class="space-y-5">
+          <!-- Summary & Key Guidelines -->
+          <div class="card-soft rounded-2xl p-5 bg-gradient-to-br from-sage-light/60 via-white to-terracotta-light/40 border border-sage/20 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <p class="text-[11px] uppercase tracking-wider text-sage-dark font-medium">Introduction to NextGen Pilates Method</p>
-                <p class="text-sm text-charcoal-muted mt-1 leading-relaxed">
-                  ${esc(state.meta.methodIntro || 'NextGen Pilates Method is a modern training rooted in classical principles, offering mat + reformer education, hands-on mentorship, and a supportive path to confident, expert teaching.')}
-                </p>
+                <p class="text-[11px] uppercase tracking-wider text-sage-dark font-medium">Certification Homework Progress</p>
+                <p class="font-serif-display text-3xl font-semibold text-charcoal">${doneCount} <span class="text-lg font-normal text-charcoal-subtle">/ ${state.homework.length} completed (${pct}%)</span></p>
               </div>
-              <button onclick="addModule()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark transition">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Module
-              </button>
+              <div class="w-full sm:w-48 h-2 bg-cream rounded-full overflow-hidden">
+                <div class="h-full bg-sage rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
             </div>
-            <div class="flex items-center gap-2 pt-2 border-t border-sage/15">
-              <i data-lucide="link" class="w-3.5 h-3.5 text-sage-dark shrink-0"></i>
-              <input type="url" value="${esc(state.meta.modulesNoteLink || '')}" onchange="updateMetaLink(this.value)" placeholder="Shared note / meeting link for all modules (Google Doc, Notion, Zoom, Kajabi...)"
-                class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white/90 border border-sand text-xs text-charcoal focus:outline-none focus:border-sage" />
-              ${state.meta.modulesNoteLink ? `<a href="${esc(state.meta.modulesNoteLink)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sage text-white text-xs font-medium hover:bg-sage-dark transition" title="Open link"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open</a>` : ''}
+            <div class="pt-3 border-t border-sage/15 grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] text-charcoal-muted leading-relaxed">
+              <p>• <strong>Written Plans First:</strong> Submit class plans & get approved <em>before</em> filming.</p>
+              <p>• <strong>Real People & Camera:</strong> Teach 1–2 real people; show <em>both</em> you and the client.</p>
+              <p>• <strong>Audio:</strong> <strong>No music</strong> playing so cueing, pacing & voice are clear.</p>
+              <p>• <strong>Upload:</strong> Shared drive before apprenticeship. Label e.g. <code>Jane_Doe_Beginner_Reformer.mp4</code></p>
             </div>
           </div>
-          ${state.preworkModules.map(m => `
-            <div class="card-soft rounded-2xl p-5 space-y-3">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex items-start gap-3 flex-1">
-                  <div class="w-8 h-8 rounded-full ${m.status === 'Complete' ? 'bg-sage text-white' : 'bg-cream text-charcoal-muted'} flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5">${m.number}</div>
-                  <div class="flex-1 min-w-0">
-                    <input type="text" value="${esc(m.title)}" onchange="updateModule('${m.id}', 'title', this.value)"
-                      class="w-full font-serif-display text-2xl font-medium text-charcoal bg-transparent border-b border-transparent focus:border-sand focus:outline-none" />
-                    <input type="text" value="${esc(m.description)}" onchange="updateModule('${m.id}', 'description', this.value)"
-                      class="w-full text-xs text-charcoal-muted bg-transparent focus:outline-none mt-0.5" />
+
+          ${groups.map(group => {
+            const items = state.homework.filter(h => h.group === group);
+            if (!items.length) return '';
+            return `
+              <div class="space-y-3">
+                <h3 class="font-serif-display text-2xl font-medium text-charcoal px-1">${group}</h3>
+                ${items.map(h => `
+                  <div class="card-soft rounded-2xl p-4 sm:p-5 space-y-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-charcoal">${esc(h.title)}</p>
+                        <p class="text-xs text-charcoal-muted mt-0.5">${esc(h.detail)}</p>
+                      </div>
+                      <select onchange="updateHomework('${h.id}', 'status', this.value)"
+                        class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-lg border text-xs font-medium ${getStatusBadge(h.status)} focus:outline-none">
+                        ${['Not Started', 'In Progress', 'Submitted', 'Approved', 'Complete'].map(s => `<option value="${s}" ${h.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                      </select>
+                    </div>
+                    <input type="text" value="${esc(h.notes || '')}" onchange="updateHomework('${h.id}', 'notes', this.value)" placeholder="Add link, instructor feedback, or notes..."
+                      class="w-full px-3 py-1.5 rounded-lg bg-alabaster border border-sand/70 text-xs text-charcoal focus:outline-none focus:border-sage" />
                   </div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <input type="text" value="${esc(m.targetDate)}" onchange="updateModule('${m.id}', 'targetDate', this.value)" placeholder="Target"
-                    class="w-28 px-2.5 py-1.5 rounded-lg bg-alabaster border border-sand text-xs text-charcoal focus:outline-none" />
-                  <select onchange="updateModule('${m.id}', 'status', this.value)"
-                    class="px-3 py-1.5 rounded-lg border text-xs font-medium ${getStatusBadge(m.status)} focus:outline-none">
-                    ${['Not Started', 'In Progress', 'Complete'].map(s => `<option value="${s}" ${m.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-                  </select>
-                </div>
+                `).join('')}
               </div>
-              <textarea rows="2" onchange="updateModule('${m.id}', 'notes', this.value)" placeholder="Key takeaways, questions, or pages to revisit..."
-                class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand/70 text-xs text-charcoal focus:outline-none focus:border-sage resize-y">${esc(m.notes)}</textarea>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }
-    window.updateMetaLink = function(val) {
-      state.meta.modulesNoteLink = val.trim();
-      saveState();
-      render();
-      showToast('Shared link updated');
+    window.updateHomework = function(id, field, val) {
+      const h = (state.homework || []).find(x => x.id === id);
+      if (h) { h[field] = val; saveState(); if (field === 'status') render(); }
     };
     window.updateModule = function(id, field, val) {
       const m = state.preworkModules.find(x => x.id === id);
