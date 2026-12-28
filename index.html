@@ -908,6 +908,54 @@
       `;
     }
 
+    function renderPreWork() {
+      const doneCount = state.preworkModules.filter(m => m.status === 'Complete' || m.status === 'Completed').length;
+      const total = state.preworkModules.length || 1;
+      const pct = Math.round((doneCount / total) * 100);
+
+      return `
+        <div class="space-y-4">
+          <div class="card-soft rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-br from-sage-light/50 via-white to-cream/40">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-sage-dark font-medium">Modules Progress</p>
+              <p class="font-serif-display text-3xl font-semibold text-charcoal">${doneCount} <span class="text-lg font-normal text-charcoal-subtle">/ ${state.preworkModules.length} complete (${pct}%)</span></p>
+              <div class="w-48 sm:w-64 h-1.5 bg-cream rounded-full mt-2 overflow-hidden">
+                <div class="h-full bg-sage rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <button onclick="addModule()" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage text-white text-xs font-medium hover:bg-sage-dark transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Module
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            ${state.preworkModules.map(m => `
+              <div class="card-soft rounded-2xl p-5 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div class="flex-1 min-w-0 space-y-1">
+                    <input type="text" value="${esc(m.title)}" onchange="updateModule('${m.id}', 'title', this.value)"
+                      class="w-full font-serif-display text-2xl font-medium text-charcoal bg-transparent border-b border-transparent focus:border-sand focus:outline-none" />
+                    <input type="text" value="${esc(m.description)}" onchange="updateModule('${m.id}', 'description', this.value)" placeholder="Module description or focus areas..."
+                      class="w-full text-xs text-charcoal-muted bg-transparent border-b border-transparent focus:border-sand focus:outline-none" />
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <input type="text" value="${esc(m.targetDate || '')}" onchange="updateModule('${m.id}', 'targetDate', this.value)" placeholder="Target date"
+                      class="w-28 px-2.5 py-1.5 rounded-lg bg-alabaster border border-sand text-xs text-charcoal-muted focus:outline-none focus:border-sage" />
+                    <select onchange="updateModule('${m.id}', 'status', this.value)"
+                      class="px-3 py-1.5 rounded-lg border text-xs font-medium ${getStatusBadge(m.status)} focus:outline-none">
+                      ${['Not Started', 'In Progress', 'Complete'].map(s => `<option value="${s}" ${m.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <textarea rows="2" onchange="updateModule('${m.id}', 'notes', this.value)" placeholder="Progress notes, key takeaways, or questions..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand/70 text-xs text-charcoal focus:outline-none focus:border-sage">${esc(m.notes || '')}</textarea>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     function renderHomework() {
       if (!state.homework || !state.homework.length) {
         state.homework = getDefaultState().homework;
